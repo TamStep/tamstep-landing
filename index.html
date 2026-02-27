@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TamStep — Le tamtam de la danse</title>
+<meta name="description" content="TamStep — Trouve ta prochaine soirée danse à Paris. Salsa, bachata, kizomba, swing, tango. Bientôt disponible.">
+<meta property="og:title" content="TamStep — Le tamtam de la danse">
+<meta property="og:description" content="Trouve ta prochaine soirée danse à Paris. Bientôt disponible.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tamstep.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #1e2a4a;
+    --coral: #e8734a;
+    --coral-hover: #d4623c;
+    --white: #ffffff;
+    --light: #f8f7f5;
+    --muted: #8a8a8a;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle background pattern */
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(232,115,74,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -10%;
+    right: -10%;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(30,42,74,0.04) 0%, transparent 70%);
+    border-radius: 50%;
+    bottom: -5%;
+    left: -5%;
+    pointer-events: none;
+  }
+
+  /* Logo */
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out;
+  }
+  .logo-area svg {
+    animation: pulseWave 3s ease-in-out infinite;
+  }
+  @keyframes pulseWave {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  .logo-text {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 1;
+  }
+  .logo-text .tam { color: var(--navy); }
+  .logo-text .step { color: var(--coral); }
+
+  /* Tagline */
+  .tagline {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out 0.15s both;
+  }
+
+  /* Headline */
+  .headline {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 600px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+  .headline .accent { color: var(--coral); }
+
+  .subheadline {
+    font-size: 18px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 44px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out 0.45s both;
+  }
+
+  /* Email form */
+  .email-form {
+    display: flex;
+    gap: 0;
+    max-width: 460px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out 0.6s both;
+  }
+  .email-form input {
+    flex: 1;
+    padding: 18px 24px;
+    border: 2px solid #e0e0e0;
+    border-right: none;
+    border-radius: 50px 0 0 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--navy);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .email-form input::placeholder { color: #bbb; }
+  .email-form input:focus { border-color: var(--coral); }
+  .email-form button {
+    padding: 18px 32px;
+    background: var(--coral);
+    color: var(--white);
+    border: 2px solid var(--coral);
+    border-radius: 0 50px 50px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .email-form button:hover { background: var(--coral-hover); border-color: var(--coral-hover); }
+
+  .form-note {
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out 0.75s both;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 16px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    animation: fadeUp 0.5s ease-out;
+  }
+
+  /* Dance styles pills */
+  .styles-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 52px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease-out 0.9s both;
+  }
+  .pill {
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1.5px solid #e0e0e0;
+    color: var(--navy);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .pill:hover {
+    border-color: var(--coral);
+    color: var(--coral);
+    transform: translateY(-2px);
+  }
+  .pill.active {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--white);
+  }
+
+  /* === FEATURES TEASER === */
+  .features {
+    background: var(--light);
+    padding: 80px 24px;
+  }
+  .features-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .feature {
+    text-align: center;
+    padding: 32px 20px;
+  }
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+  }
+  .feature-icon.coral { background: rgba(232,115,74,0.1); }
+  .feature-icon.navy { background: rgba(30,42,74,0.08); }
+  .feature h3 {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+  .feature p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    background: var(--navy);
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .footer-logo .text {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+  }
+  .footer-logo .tam { color: #fff; }
+  .footer-logo .step { color: var(--coral); }
+
+  .social-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .social-links a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s;
+  }
+  .social-links a:hover {
+    background: var(--coral);
+    transform: translateY(-2px);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .logo-text { font-size: 44px; }
+    .headline { font-size: 30px; }
+    .subheadline { font-size: 16px; }
+    .email-form { flex-direction: column; gap: 12px; }
+    .email-form input { border-radius: 50px; border-right: 2px solid #e0e0e0; }
+    .email-form button { border-radius: 50px; }
+    .features-grid { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .logo-text { font-size: 36px; }
+    .logo-area svg { width: 46px; height: 36px; }
+    .headline { font-size: 26px; }
+    .tagline { font-size: 11px; letter-spacing: 3px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- === HERO === -->
+<section class="hero">
+  <div class="logo-area">
+    <svg width="72" height="56" viewBox="0 0 50 40">
+      <path d="M2 20 Q8 4 14 20 Q20 36 26 20 Q32 4 38 20 Q44 36 50 20" fill="none" stroke="#e8734a" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="26" cy="20" r="5" fill="#1e2a4a"/>
+    </svg>
+    <span class="logo-text"><span class="tam">Tam</span><span class="step">Step</span></span>
+  </div>
+
+  <p class="tagline">Le tamtam de la danse</p>
+
+  <h1 class="headline">
+    Ta prochaine soirée danse<br><span class="accent">commence ici</span>
+  </h1>
+
+  <p class="subheadline">
+    Soirées, cours, festivals — tout l'agenda de la danse sociale à Paris, en un seul endroit.
+  </p>
+
+  <!-- Email form -->
+  <div class="email-form" id="emailForm">
+    <input type="email" id="emailInput" placeholder="Ton email pour être prévenu(e)..." required>
+    <button onclick="handleSubmit()">J'y serai 🔥</button>
+  </div>
+  <div class="success-msg" id="successMsg">
+    ✅ Merci ! Tu seras parmi les premiers à danser.
+  </div>
+  <p class="form-note">Zéro spam. Juste le signal quand ça vibre.</p>
+
+  <!-- Dance style pills -->
+  <div class="styles-row">
+    <span class="pill active">Salsa</span>
+    <span class="pill">Bachata</span>
+    <span class="pill active">Kizomba</span>
+    <span class="pill">Swing</span>
+    <span class="pill">Tango</span>
+    <span class="pill active">Forró</span>
+    <span class="pill">Zouk</span>
+    <span class="pill">West Coast</span>
+  </div>
+</section>
+
+<!-- === FEATURES TEASER === -->
+<section class="features">
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon coral">📍</div>
+      <h3>Soirées près de toi</h3>
+      <p>Trouve les soirées danse ce soir, cette semaine, à Paris et en Île-de-France.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon navy">🎵</div>
+      <h3>Tous les styles</h3>
+      <p>Salsa, bachata, kizomba, swing, tango, forró, zouk… filtre par style.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon coral">⚡</div>
+      <h3>Toujours à jour</h3>
+      <p>Agenda mis à jour en temps réel. Plus besoin de chercher dans 10 groupes Facebook.</p>
+    </div>
+  </div>
+</section>
+
+<!-- === FOOTER === -->
+<footer class="footer">
+  <div class="footer-logo">
+    <svg width="24" height="18" viewBox="0 0 50 40">
+      <path d="M2 20 Q8 4 14 20 Q20 36 26 20 Q32 4 38 20 Q44 36 50 20" fill="none" stroke="#e8734a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="26" cy="20" r="6" fill="#ffffff"/>
+    </svg>
+    <span class="text"><span class="tam">Tam</span><span class="step">Step</span></span>
+  </div>
+
+  <div class="social-links">
+    <a href="https://instagram.com/tamstep.dance" target="_blank" title="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://tiktok.com/@tamstep_dance" target="_blank" title="TikTok">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.82 4.48v-7.13a8.16 8.16 0 004.73 1.52v-3.44a4.85 4.85 0 01-.89-.08 4.86 4.86 0 01-2.22-1.29z"/></svg>
+    </a>
+    <a href="https://facebook.com/TamStep" target="_blank" title="Facebook">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://youtube.com/@TamStep_dance" target="_blank" title="YouTube">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 00.5 6.19 31.7 31.7 0 000 12a31.7 31.7 0 00.5 5.81 3.02 3.02 0 002.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.7 31.7 0 0024 12a31.7 31.7 0 00-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+    </a>
+  </div>
+
+  <p class="footer-copy">© 2026 TamStep — Paris, France</p>
+</footer>
+
+<script>
+function handleSubmit() {
+  const email = document.getElementById('emailInput').value;
+  if (email && email.includes('@')) {
+    document.getElementById('emailForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'flex';
+    // TODO: connecter à un backend (Mailchimp, Supabase, etc.)
+    console.log('Email captured:', email);
+  }
+}
+document.getElementById('emailInput').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') handleSubmit();
+});
+</script>
+
+</body>
+</html>
